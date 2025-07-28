@@ -1,6 +1,10 @@
+'use strict';
+
+// const { useEffect } = require("react");
+
 // Задание 1
 
-const numberOfFilm = +prompt('Сколько фильмов вы уже посмотрели?','');
+// const numberOfFilm = +prompt('Сколько фильмов вы уже посмотрели?','');
 // console.log(numberOfFilms);
 
 // // Задание 2
@@ -161,17 +165,15 @@ const numberOfFilm = +prompt('Сколько фильмов вы уже посм
 //     }
 // }
 
-'use strict';
-
 // Задание 1\2
 
-const personalMovieDB = {
-    count : numberOfFilm,
-    movies : {},
-    actors : {},
-    genres : [],
-    privat : false
-};
+// const personalMovieDB = {
+//     count : numberOfFilm,
+//     movies : {},
+//     actors : {},
+//     genres : [],
+//     privat : false
+// };
 
 // for (let i = 0; i < 2; i++){
 //     const lastFilmSeens = prompt('Один из последних просмотренных фильмов?',''),
@@ -186,9 +188,170 @@ const personalMovieDB = {
 //         i--;
 //     }
 // }
-let n = 1;
-while (n < 3) {
-    n++;
+// let n = 1;
+// while (n < 3) {
+//     n++;
+//     const lastFilmSeens = prompt('Один из последних просмотренных фильмов?',''),
+//           reitingFilms = prompt('Насколько оцените фильм?','');
+
+//     if (lastFilmSeens != null && reitingFilms != null && lastFilmSeens.length < 50 && lastFilmSeens != '' && reitingFilms != '') {
+//         personalMovieDB.movies[lastFilmSeens] = reitingFilms;
+//         console.log('done');
+//     }
+//     else { 
+//         console.log('error');
+//         i--;
+//     }
+// }
+
+
+// Заданеи 3
+
+// if (personalMovieDB.count <= 10) {
+//     console.log('Просмотрено мало фильмов!');
+// }
+// else if(10 <= personalMovieDB.count <= 30) {
+//     console.log('Вы классический валет!');
+// }
+// else if(30 < personalMovieDB.count) {
+//     console.log('Вы ТУЗ крестовый!');
+// }
+// else {
+//     console.log('Ты даун, ёпта!')
+// }
+
+// Функция Declaretion
+
+// let num = 20;
+
+// function showFirstMessage(text) {
+//     console.log(text);
+//     console.log(num);
+// }
+
+// showFirstMessage('Hello world');
+
+
+// function calc (a,b) {
+//     return(a+b);
+//     // console.log('pipu'); после return код не идет дальше;
+// }
+
+// console.log(calc(4,5));
+// console.log(calc(1,5));
+// console.log(calc(4,2));
+
+// function ret () {
+//     let num = 50;
+
+//     return num;
+// }
+
+// const anotherNum = ret();
+// console.log(anotherNum);
+
+
+// // Функция expression 
+
+// const logger = function() {
+//     console.log('Hello')
+// };
+
+// logger();
+
+// // Стрелочная функция
+
+// const calc = (a, b) => a + b;
+
+// console.log(calc(5,5));
+
+
+// const usdCurr = 28;
+// const discount = 0.9;
+
+// function convert(amount, curr) {
+//     return amount * curr;
+// }
+
+// function promotion(result){
+//     console.log(result * discount);
+
+// }
+// const res = convert(500, usdCurr);
+// promotion(res);
+
+
+// function test () {
+//     for (let i = 0;; i < 5, i++) {
+//         console.log(i);
+//         if (i === 3) return
+//     }
+
+//     console.log('done');
+// }
+
+// test();
+
+// function doNorhing () {}
+// console.log(doNorhing()=== undefined);
+
+
+// const str = 'test';
+// // const arr = [1,2,3];
+
+// // console.log(arr.length);
+// console.log(str.toUpperCase());
+// console.log(str.toLowerCase());
+// console.log(str);
+
+// const fruit = 'Some fruit';
+
+// console.log(fruit.indexOf('fruit'));
+
+
+// const logg = 'Hello world';
+
+// console.log(logg.slice(6, 11)); // Начинаем с 5 по 11 вырезаем
+
+// console.log(logg.substring(6, 11)); // Начинаем с 5 по 11 вырезаем
+
+// console.log(logg.substr(6, 5)); //начинаем с 6 позиции и вырезаем 5 символом
+
+// const num = 12.2;
+// console.log(Math.round(num));
+
+// const test = "12.2px";
+// console.log(parseInt(test)); 
+// console.log(parseFloat(test)); 
+
+// Практика 3
+
+// Задание 1
+
+let numberOfFilm;
+
+const personalMovieDB = {
+    count : numberOfFilm,
+    movies : {},
+    actors : {},
+    genres : [],
+    privat : false
+};
+
+
+function start() {
+    numberOfFilm = +prompt("Сколько фильмов вы уже посмотрели?", '');
+
+    while (numberOfFilm == '' || numberOfFilm == null || isNaN(numberOfFilm)) {
+        numberOfFilm = +prompt("Сколько фильмов вы уже посмотрели?", '');
+    }
+}
+
+start();
+
+
+function rememberMyFilms () {
+    for (let i = 0; i < 2; i++){
     const lastFilmSeens = prompt('Один из последних просмотренных фильмов?',''),
           reitingFilms = prompt('Насколько оцените фильм?','');
 
@@ -200,12 +363,13 @@ while (n < 3) {
         console.log('error');
         i--;
     }
+    }
 }
 
+rememberMyFilms();
 
-// Заданеи 3
-
-if (personalMovieDB.count <= 10) {
+function detectPersonalLevel() {
+    if (personalMovieDB.count <= 10) {
     console.log('Просмотрено мало фильмов!');
 }
 else if(10 <= personalMovieDB.count <= 30) {
@@ -217,4 +381,25 @@ else if(30 < personalMovieDB.count) {
 else {
     console.log('Ты даун, ёпта!')
 }
+}
 
+detectPersonalLevel();
+
+function showMyDb(hidden) {
+    if (hidden == false) {
+        console.log(personalMovieDB);
+    }
+}
+
+showMyDb(personalMovieDB.privat);
+
+
+
+function writeYourGenres() {
+    for (let i = 1; i <= 3; i++ ) {
+        const genre = prompt(`Ваш любимый жанр под номером ${i}`);
+        personalMovieDB.genres[i-1] = genre;
+    }   
+}
+
+writeYourGenres();
